@@ -25,7 +25,7 @@
 - [x] account 节点
 - [x] role 节点
 - [ ] game 节点
-- [ ] windows 版本
+- [x] windows 版本
 - [ ] 管理后台
 - [ ] 监控
 - [ ] 火焰图
