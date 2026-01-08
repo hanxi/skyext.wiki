@@ -21,7 +21,7 @@ return {
         "service/xxx.lua",
         "service/yyy.lua",
     },
-    reload_cfg = true, -- 是否重载策划配置表
+    reload_res = true, -- 是否重载策划配置表
     reload_sproto = true, -- 是否重载 sproto 协议
     reload_orm_schema = true, -- 是否重载 orm schema
     clearcache = true, -- 是否 Clear lua code cache
@@ -40,7 +40,7 @@ return {
 ## 策划配置表热更
 
 采用 sharetable.query 的方式热更策划配置表。
-工具会自动根据 update_files 中是否有 `cfg/` 目录来设置 reload_cfg 的值。
+工具会自动根据 update_files 中是否有 `cfg/` 目录来设置 reload_res 的值。
 只有策划配表热更的热更包， clearcache 不需要为 true。
 
 ## sproto 协议热更
