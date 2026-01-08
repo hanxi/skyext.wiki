@@ -59,6 +59,6 @@ reload_orm_schema 为 true 时， clearcache 必须为 true，因为 orm schema 
 ## 代码热更
 
 代码热更采用 inject 的方式执行，只进行小范围的代码替换。当热更包中的 clearcache 为 true 时，会 Clear lua code cache。
-工具会自动根据是否有 update_files 来设置 clearcache 的值，会排除 `proto/` 和 `cfg/` 目录下的文件。
+工具会自动根据是否有 update_files 来设置 clearcache 的值，会排除 `proto/` 和 `res/` 目录下的文件。
 当有 code_files 时，也需要有对应修复问题后的 update_files。旧服务会执行 code_files 中的代码，新服务启动时会执行 update_files 中的代码，因为已经 clearcache 了。
 这样简化了代码热更的流程，当进程重启后，都是使用的新代码。
