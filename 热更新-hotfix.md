@@ -62,3 +62,38 @@ reload_orm_schema 为 true 时， clearcache 必须为 true，因为 orm schema 
 工具会自动根据是否有 update_files 来设置 clearcache 的值，会排除 `proto/` 和 `res/` 目录下的文件。
 当有 code_files 时，也需要有对应修复问题后的 update_files。旧服务会执行 code_files 中的代码，新服务启动时会执行 update_files 中的代码，因为已经 clearcache 了。
 这样简化了代码热更的流程，当进程重启后，都是使用的新代码。
+
+## 热更新工具
+
+```
+./tools/hotfix.sh -h
+Hotfix Tool - 热更新配置管理工具
+
+Usage: hotfix.sh <command> [options]
+
+Commands:
+  refresh <hotfix_dir>    刷新热更包配置文件的 time 和 checksum
+                          hotfix_dir: 热更包目录路径（相对于工程根目录）
+                          例如: hotfix/20260120-patch1
+
+Options:
+  -h, --help             显示帮助信息
+
+Examples:
+  ./tools/hotfix.sh refresh hotfix/20260120-patch1
+  ./tools/hotfix.sh -h
+
+Description:
+  refresh 命令会自动计算热更包中所有文件的 checksum，并更新配置文件中的
+  time 和 checksum 字段。计算 checksum 时会包含：
+  - config.update_files 中列出的所有文件
+  - config.code_files 中列出的所有代码文件
+```
+
+暂时只实现了 `refresh` 命令来刷新 `checksum` 值，后续还需要实现打包压缩，上传解压，指令执行等功能。
+
+```
+./tools/hotfix.sh refresh hotfix/20260120-patch1
+```
+
+刷新完 `checksum` 之后，可以在 gm 后台执行 `hotfix` 指令，传入的参数就是 `hotfix/20260120-patch1` 。
